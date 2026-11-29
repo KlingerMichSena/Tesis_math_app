@@ -1,0 +1,28 @@
+# Integración continua: ejecuta las pruebas en cada push y pull request
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tesis_math_app
+    env:
+      DJANGO_SECRET_KEY: clave-solo-para-pruebas
+      DJANGO_DEBUG: "True"
+      DATABASE_URL: sqlite:///db_pruebas.sqlite3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: tesis_math_app/requirements.txt
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+      - name: Ejecutar pruebas
+        run: python manage.py test --verbosity 2
