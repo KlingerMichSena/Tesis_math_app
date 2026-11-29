@@ -1,0 +1,23 @@
+# Credenciales y configuración local: NUNCA se suben
+.env
+*.env
+!.env.example
+
+# Entorno virtual
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Django
+staticfiles/
+db.sqlite3
+*.log
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
