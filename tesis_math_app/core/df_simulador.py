@@ -27,9 +27,9 @@ def ejecutar_simulacion_df(params):
     u2 = 1.465e-6
 
     L = 0.10
-    Nx = 200
-    x = np.linspace(0, L, Nx)
-    dx = L / Nx
+    Nx = 201                      # 201 nodos -> 200 celdas de 0,5 mm
+    x = np.linspace(0, L, Nx)     # malla uniforme de 0 a L
+    dx = x[1] - x[0]              # el mismo espaciado que usa la malla (antes: L / Nx)
     Nt = int(Tmax / dt)
 
     # Usar solo el paso anterior para eficiencia de memoria
